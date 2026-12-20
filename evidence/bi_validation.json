@@ -1,0 +1,108 @@
+{
+  "dashboards": [
+    {
+      "title": "类目与品牌对比",
+      "slug": "tmall-category",
+      "filters": 5
+    },
+    {
+      "title": "商家运营总览",
+      "slug": "tmall-merchants",
+      "filters": 6
+    },
+    {
+      "title": "用户分群与样本复购",
+      "slug": "tmall-users",
+      "filters": 7
+    }
+  ],
+  "charts": [
+    {
+      "title": "运营KPI：值、目标、状态与趋势",
+      "rows": 4,
+      "first_row": {
+        "merchant_key": 3828,
+        "metric": "期间活跃用户数",
+        "period": "大促前30日",
+        "value_display": "33135",
+        "baseline_display": "15974",
+        "target_display": "15974",
+        "status": "达到",
+        "change_display": "107.43%",
+        "numerator": 33135,
+        "denominator": null,
+        "target_note": "课程演示目标，非天猫真实经营目标；维持上一可比期间水平"
+      },
+      "sql": "SELECT `merchant_key` AS `merchant_key`, `metric` AS `metric`, `period` AS `period`, `value_display` AS `value_display`, `baseline_display` AS `baseline_display`, `target_display` AS `target_display`, `status` AS `status`, `change_display` AS `change_display`, `numerator` AS `numerator`, `denominator` AS `denominator`, `target_note` AS `target_note` \nFROM (SELECT k.*, CASE WHEN value IS NULL THEN '—' WHEN metric='期间活跃用户数' THEN toString(toUInt64(value)) ELSE concat(toString(round(value*100,2)), '%') END AS value_display, CASE WHEN baseline IS NULL THEN '—' WHEN metric='期间活跃用户数' THEN toString(toUInt64(baseline)) ELSE concat(toString(round(baseline*100,2)), '%') END AS baseline_display, CASE WHEN target IS NULL THEN '—' WHEN metric='期间活跃用户数' THEN toString(toUInt64(target)) ELSE concat(toString(round(target*100,2)), '%') END AS target_display, CASE WHEN change IS NULL THEN '—' WHEN trend_unit='增长率' THEN concat(toString(round(change*100,2)), '%') ELSE concat(toString(round(change,2)), '个百分点') END AS change_display FROM tmall_ads.kpi_scorecard AS k\n) AS `virtual_table` \nWHERE `merchant_key` IN (3828) GROUP BY `merchant_key`, `metric`, `period`, `value_display`, `baseline_display`, `target_display`, `status`, `change_display`, `numerator`, `denominator`, `target_note`\n LIMIT 20000;\n\n"
+    },
+    {
+      "title": "商家月活跃（店内跨日去重）",
+      "rows": 7,
+      "first_row": {
+        "month": 5,
+        "商家月活跃人数合计": 9321
+      },
+      "sql": "SELECT `month` AS `month`, sum(active_users) AS `商家月活跃人数合计` \nFROM `tmall_ads`.`merchant_month` \nWHERE `merchant_key` IN (3828) GROUP BY `month` ORDER BY `month` ASC\n LIMIT 500;\n\n"
+    },
+    {
+      "title": "商家 7 日回访率",
+      "rows": 178,
+      "first_row": {
+        "mmdd": "0511",
+        "回访比例": 0.17391304347826086
+      },
+      "sql": "SELECT `mmdd` AS `mmdd`, sum(returned_users) / nullIf(sum(eligible_users), 0) AS `回访比例` \nFROM `tmall_ads`.`merchant_return_7d` \nWHERE `merchant_key` IN (3828) GROUP BY `mmdd` ORDER BY `mmdd` ASC\n LIMIT 500;\n\n"
+    },
+    {
+      "title": "标签样本复购比例",
+      "rows": 1,
+      "first_row": {
+        "复购样本比例": 0.06115063788027478
+      },
+      "sql": "SELECT sum(positive_pairs) / nullIf(sum(labeled_pairs), 0) AS `复购样本比例` \nFROM `tmall_ads`.`repeat_sample`\n LIMIT 15;\n\n"
+    },
+    {
+      "title": "用户分群活跃",
+      "rows": 9,
+      "first_row": {
+        "age_group": "年龄组3",
+        "所选期间去重用户数": 111654
+      },
+      "sql": "SELECT `age_group` AS `age_group`, uniqExact(user_key) AS `所选期间去重用户数` \nFROM `tmall_ads`.`user_activity` GROUP BY `age_group` ORDER BY `所选期间去重用户数` DESC\n LIMIT 15;\n\n"
+    },
+    {
+      "title": "类目与品牌行为分布",
+      "rows": 15,
+      "first_row": {
+        "category_key": 662,
+        "日志条数": 135194,
+        "购买日志条数": 2247
+      },
+      "sql": "SELECT `category_key` AS `category_key`, sum(event_count) AS `日志条数`, sum(purchase_event_count) AS `购买日志条数` \nFROM `tmall_ads`.`category_brand_day` \nWHERE `merchant_key` IN (3828) GROUP BY `category_key` ORDER BY `日志条数` DESC\n LIMIT 15;\n\n"
+    },
+    {
+      "title": "按日查看商家活跃",
+      "rows": 185,
+      "first_row": {
+        "mmdd": "0511",
+        "商家日活跃人次": 184
+      },
+      "sql": "SELECT `mmdd` AS `mmdd`, sum(active_users) AS `商家日活跃人次` \nFROM `tmall_ads`.`merchant_day` \nWHERE `merchant_key` IN (3828) GROUP BY `mmdd` ORDER BY `mmdd` ASC\n LIMIT 500;\n\n",
+      "merchant_3828_filtered_rows": 185,
+      "merchant_3828_mmdd_0511": {
+        "mmdd": "0511",
+        "商家日活跃人次": 184
+      }
+    },
+    {
+      "title": "商家活跃用户与购买用户",
+      "rows": 15,
+      "first_row": {
+        "merchant_key": 3828,
+        "活跃用户数": 76871,
+        "购买用户数": 11093
+      },
+      "sql": "SELECT `merchant_key` AS `merchant_key`, max(active_users) AS `活跃用户数`, max(purchase_users) AS `购买用户数` \nFROM `tmall_ads`.`merchant_period` GROUP BY `merchant_key` ORDER BY `活跃用户数` DESC\n LIMIT 15;\n\n"
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "generated": "2026-12-03T08:32:33.844071+00:00",
+  "sections": [
+    {
+      "id": "mockups",
+      "label": "Mockups",
+      "groups": [
+        {
+          "slug": "tmall-warehouse",
+          "files": [
+            {
+              "label": "index",
+              "path": "mockups/tmall-warehouse/index.html"
+            }
+          ]
+        },
+        {
+          "slug": "xmu-blue",
+          "files": [
+            {
+              "label": "厦大深蓝模板 · 17页",
+              "path": "mockups/xmu-blue/index.html"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "design-systems",
+      "label": "Design Systems",
+      "groups": []
+    }
+  ]
+}

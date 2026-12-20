@@ -1,95 +1,67 @@
-# 电商商家与用户运营数仓
+# 天猫商家与用户运营离线数仓
 
-这是一个用天猫历史样本做**商家运营复盘**的离线数据仓库。看板提供商家活跃趋势、类目与品牌行为、用户回访和样本复购。用商家和日期查询应用层日报，可以查看当天的活跃及购买人数。维护者可以用同一组条件回查行为明细，并用源行号定位原始记录。
+本项目使用天猫真实公开竞赛数据，帮助商家与用户运营人员回答谁来互动、谁购买、谁再次回访，以及有标签样本的复购表现。系统以Kimball维度建模组织两类事实和共享维度，以ODS、DWD、DWS、ADS分层加工，使用Superset进行多维分析。
 
-项目使用三张真实 CSV（用户行为、用户画像、复购训练标签）。全量原始行为为 **54,925,330 条**。例如，商家 `3828` 在 `0511` 有 **272 条行为、184 位活跃用户和 70 位购买用户**。行为日期采用源数据的月日码，复购比例适用于有效训练标签样本。[阿里云天池官方数据页](https://tianchi.aliyun.com/dataset/42)
+## 系统能做什么
 
-## 系统怎么工作
+- 按商家、日期和月份查看活跃人数及购买用户占比，保留精确跨日去重。
+- 比较商家内的脱敏类目、品牌，按年龄组和性别分析用户。
+- 计算完整窗口内的7日回访，并单独展示复购标签样本比例。
+- 展示教学KPI的值、历史参考、目标、状态和趋势，回查源记录。
+- 通过Airflow观察分阶段加工、质量验收、重试和发布。
 
-```text
-三张 CSV ── Python 检查和分批导入 ──► ClickHouse ODS
-                                        ↓ SQL 校验并统一业务键
-                                       DWD 行为和标签明细
-                                        ↓ SQL 汇总
-                                       DWS 公共汇总
-                                        ↓ SQL 应用视图
-                                       ADS ── 经 tmall_ads 发布 ──► Superset 交互看板
-```
+这是历史竞赛样本的离线数仓，分析范围不代表天猫全平台。数据不包含订单号和金额，不计算GMV、客单价或严格漏斗转化。
 
-Airflow 可以按需启动同一个 Python 加工入口。Superset 用只读账号查询 ClickHouse，用 PostgreSQL 保存看板配置。DBeaver 可用于查表、核对结果和追溯明细。
+## 架构
 
-## 仓库结构
+CSV → Python接入 → ODS → DIM/DWD → DWS → ADS → Superset。ClickHouse执行SQL转换和存储；Airflow调度同一入口；PostgreSQL保存Superset配置；Docker Compose管理容器，DBeaver供SQL查询。
 
-| 位置 | 用途 |
-|---|---|
-| [warehouse.py](warehouse.py) | 加工主入口。读取和校验 CSV、调用 SQL、登记批次，支持 `sample` 和 `full`。 |
-| [sql/](sql/) | ClickHouse 建表、维度、分层汇总和 7 日回访 SQL。 |
-| [scripts/](scripts/) | 初始化本机凭据、核对样本、发布 BI 视图、验证和回查。 |
-| [airflow/](airflow/) | `tmall_warehouse` DAG，调用同一个加工入口。 |
-| [superset/](superset/) | Superset 镜像及配置，启动时创建三页六图。 |
-| [compose.yaml](compose.yaml)、[compose.bi.yaml](compose.bi.yaml)、[compose.airflow.yaml](compose.airflow.yaml) | 分别定义 ClickHouse、看板及元数据库、Airflow。 |
-| [source_manifest.json](source_manifest.json)、[docs/](docs/README.md) | 源文件路径和 SHA-256 清单，以及需求、指标、设计和操作文档。 |
+![总体数据流](docs/figures/layers-report.png)
 
-## Windows 本地部署
+## 快速开始
 
-在仓库根目录的 PowerShell 中运行下列命令。准备 **Python 3.11+**、**Docker Desktop（Linux 容器）** 和 **Docker Compose v2**。宿主机的 Python 脚本使用标准库，首次部署需要联网拉取镜像和构建 Superset。
-
-### 1. 准备源数据和本机配置
-
-从[天池数据页](https://tianchi.aliyun.com/dataset/42)下载并解压 `data_format1`。按下列路径放入三份原始 CSV，解压时原样保留文件内容。脚本会核对文件大小和 SHA-256。
+准备Python3.11以上及Docker，按[官方入口](https://tianchi.aliyun.com/dataset/42)下载原始数据。目录应包含：
 
 ```text
-Data-Warehouse/
-└── 天猫电商用户行为与复购数据/
-    └── data_format1/
-        └── data_format1/
-            ├── user_log_format1.csv
-            ├── user_info_format1.csv
-            └── train_format1.csv
+天猫电商用户行为与复购数据/data_format1/data_format1/
+  user_log_format1.csv
+  user_info_format1.csv
+  train_format1.csv
 ```
 
 ```powershell
-python --version
-docker compose version
-powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\scripts\init_env.ps1
+python scripts/init_env.py
+docker compose up -d clickhouse
+python warehouse.py --scope sample
+python warehouse.py --scope full
+docker compose -f compose.yaml -f compose.bi.yaml up -d --build
+docker compose -f compose.yaml -f compose.airflow.yaml up -d
 ```
 
-初始化脚本会生成本机 `.env`。已有配置时会沿用原文件。原始 CSV、凭据和运行产物由 Git 忽略。
+样本行为40748行，基础画像和训练标签各自全量。成功全量发布到tmall_ads；样本发布到独立的tmall_sample_ads，不覆盖全量看板。访问[Superset](http://127.0.0.1:18088)和[Airflow](http://127.0.0.1:18080)，账户说明见部署手册。
 
-### 2. 先跑两天样本
+## 代码分工
 
-```powershell
-docker compose up -d --wait clickhouse
-python -X utf8 warehouse.py --scope sample --output outputs/sample.json
-python -X utf8 scripts/check_sample.py
-```
-
-样本扫描完整行为 CSV，选取 `0511` 和 `0512` 的 **40,748 条行为**。独立核对会验证前五位商家的活跃及购买人数。再次执行同一批次时，输出的 `reused: true` 表示复用了已通过校验的快照。
-
-### 3. 加工全量并启动看板
-
-依次运行。全量导入完成后，`publish_bi.py` 将全量快照的六个应用视图发布到 `tmall_ads`，Superset 启动时据此加载看板。
-
-```powershell
-python -X utf8 warehouse.py --scope full --output outputs/full.json
-python -X utf8 scripts/publish_bi.py
-docker compose -f compose.yaml -f compose.bi.yaml -f compose.airflow.yaml up -d --wait --build
-python -X utf8 scripts/validate_bi.py
-python -X utf8 scripts/drilldown.py --merchant 3828 --mmdd 0511
-```
-
-| 服务 | 入口 |
+| 路径 | 职责 |
 |---|---|
-| **Superset** | [商家运营总览](http://127.0.0.1:18088/superset/dashboard/tmall-merchants/)。用户名 `admin`，本机密码见 `.env` 的 `SUPERSET_ADMIN_PASSWORD`。 |
-| **ClickHouse / DBeaver** | HTTP 主机 `127.0.0.1`、端口 `18123`。查看应用层可用 `bi_reader`，密码取 `CLICKHOUSE_BI_PASSWORD`。 |
-| **Airflow** | [本机 Airflow](http://127.0.0.1:18080)。容器启动时生成登录凭据，查看方法见[部署与运维手册](docs/部署与运维手册.md)。 |
+| warehouse.py | 命令入口，支持完整或单阶段运行 |
+| warehouse_core/io.py | ClickHouse HTTP连接、CSV读取、源校验和运行锁 |
+| warehouse_core/pipeline.py | 接入、模型、汇总、KPI和质量阶段 |
+| warehouse_core/publication.py | 隔离样本通道、维护窗口发布与回退 |
+| sql/01至05 | ODS、DIM/DWD、DWS、分桶回访及ADS的SQL |
+| config/kpi.json | 教学目标、历史对比窗口及责任角色 |
+| airflow/tmall.py | 9个有依赖、可重试的任务 |
+| superset/ | 连接、数据集、图表和看板初始化 |
+| scripts/ | 独立核对、明细回查和证据导出 |
+| docs/ | 面向使用者的说明、逻辑表和可编辑图示 |
+| management/ | 课程要求对照、阶段交接与验收记录 |
+| evidence/ | 本版本实际运行与校验证据 |
+| opendesign/、deliverables/ | 汇报源文件、PPTX、报告和录屏操作清单 |
 
-初次体验可在 Airflow 里打开 `tmall_warehouse`。先取消 DAG 的暂停状态，再保持默认 `scope=sample` 触发。查到 `reused: true` 即可确认已发布样本能被再次识别。后续生成新的全量快照时，运行 `python -X utf8 scripts/publish_bi.py` 更新看板指向。
+详细说明见[文档导航](docs/README.md)。配置与原CSV不提交Git，不需要宿主机安装pandas、Spark或ClickHouse服务。旧tmall-course与本仓库tmall-warehouse是不同部署，两者端口相同，详见[部署手册](docs/部署与运维手册.md)。
 
-项目容器的宿主机端口固定为 `18123`、`18088` 和 `18080`。同机运行已有演示项目时，请先停止占用这些端口的对应容器，再启动本仓库。
+## 已验证的规模与示例
 
-## 文档
+全量源日志54,925,330条；54,925,284条有效记录进入DWD，46条超出观察范围的记录隔离。七个物理维度和两类事实共享业务键，9阶段Airflow支持质量检查及失败恢复。商家3828在0511有272条日志、184位活跃用户和70位购买用户。
 
-- [看板操作手册](docs/看板操作手册.md)介绍如何读六张图、应用筛选并回查明细。
-- [部署与运维手册](docs/部署与运维手册.md)说明 Airflow、发布权限、失败恢复和故障排查。
-- [文档目录](docs/README.md)包含需求分析、数据与指标字典和数仓设计。
+[需求与手册](docs/README.md)、[报告](deliverables/期末大作业报告.docx)、[答辩PPT](deliverables/期末答辩-厦大深蓝版.pptx)、[翻页讲稿](deliverables/翻页讲稿-厦大深蓝版.md)、[录屏清单](deliverables/录屏操作清单.md)及[实际验证证据](evidence/)均在本仓库。HTML演示源见[OpenDesign说明](opendesign/README.md)。

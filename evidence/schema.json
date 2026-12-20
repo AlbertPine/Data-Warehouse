@@ -1,0 +1,2340 @@
+{
+  "snapshot": "tmall_v2_full_09c7cff751ea2407bbd5_fae2d54d",
+  "objects": [
+    {
+      "name": "ads_behavior_detail",
+      "engine": "View",
+      "partition_key": "",
+      "sorting_key": "",
+      "columns": [
+        {
+          "name": "source_row",
+          "type": "UInt64",
+          "default_type": "",
+          "default_expression": "",
+          "comment": "",
+          "codec_expression": "",
+          "ttl_expression": ""
+        },
+        {
+          "name": "merchant_key",
+          "type": "UInt32",
+          "default_type": "",
+          "default_expression": "",
+          "comment": "",
+          "codec_expression": "",
+          "ttl_expression": ""
+        },
+        {
+          "name": "user_key",
+          "type": "UInt32",
+          "default_type": "",
+          "default_expression": "",
+          "comment": "",
+          "codec_expression": "",
+          "ttl_expression": ""
+        },
+        {
+          "name": "item_key",
+          "type": "UInt32",
+          "default_type": "",
+          "default_expression": "",
+          "comment": "",
+          "codec_expression": "",
+          "ttl_expression": ""
+        },
+        {
+          "name": "category_key",
+          "type": "UInt32",
+          "default_type": "",
+          "default_expression": "",
+          "comment": "",
+          "codec_expression": "",
+          "ttl_expression": ""
+        },
+        {
+          "name": "brand_key",
+          "type": "UInt32",
+          "default_type": "",
+          "default_expression": "",
+          "comment": "",
+          "codec_expression": "",
+          "ttl_expression": ""
+        },
+        {
+          "name": "mmdd",
+          "type": "FixedString(4)",
+          "default_type": "",
+          "default_expression": "",
+          "comment": "",
+          "codec_expression": "",
+          "ttl_expression": ""
+        },
+        {
+          "name": "day_seq",
+          "type": "UInt16",
+          "default_type": "",
+          "default_expression": "",
+          "comment": "",
+          "codec_expression": "",
+          "ttl_expression": ""
+        },
+        {
+          "name": "action_key",
+          "type": "UInt8",
+          "default_type": "",
+          "default_expression": "",
+          "comment": "",
+          "codec_expression": "",
+          "ttl_expression": ""
+        },
+        {
+          "name": "source_file",
+          "type": "LowCardinality(String)",
+          "default_type": "",
+          "default_expression": "",
+          "comment": "",
+          "codec_expression": "",
+          "ttl_expression": ""
+        },
+        {
+          "name": "batch_id",
+          "type": "String",
+          "default_type": "",
+          "default_expression": "",
+          "comment": "",
+          "codec_expression": "",
+          "ttl_expression": ""
+        },
+        {
+          "name": "action_name",
+          "type": "String",
+          "default_type": "",
+          "default_expression": "",
+          "comment": "",
+          "codec_expression": "",
+          "ttl_expression": ""
+        },
+        {
+          "name": "release_id",
+          "type": "String",
+          "default_type": "",
+          "default_expression": "",
+          "comment": "",
+          "codec_expression": "",
+          "ttl_expression": ""
+        }
+      ]
+    },
+    {
+      "name": "ads_category_brand_day",
+      "engine": "View",
+      "partition_key": "",
+      "sorting_key": "",
+      "columns": [
+        {
+          "name": "merchant_key",
+          "type": "UInt32",
+          "default_type": "",
+          "default_expression": "",
+          "comment": "",
+          "codec_expression": "",
+          "ttl_expression": ""
+        },
+        {
+          "name": "day_seq",
+          "type": "UInt16",
+          "default_type": "",
+          "default_expression": "",
+          "comment": "",
+          "codec_expression": "",
+          "ttl_expression": ""
+        },
+        {
+          "name": "category_key",
+          "type": "UInt32",
+          "default_type": "",
+          "default_expression": "",
+          "comment": "",
+          "codec_expression": "",
+          "ttl_expression": ""
+        },
+        {
+          "name": "brand_key",
+          "type": "UInt32",
+          "default_type": "",
+          "default_expression": "",
+          "comment": "",
+          "codec_expression": "",
+          "ttl_expression": ""
+        },
+        {
+          "name": "event_count",
+          "type": "UInt64",
+          "default_type": "",
+          "default_expression": "",
+          "comment": "",
+          "codec_expression": "",
+          "ttl_expression": ""
+        },
+        {
+          "name": "purchase_event_count",
+          "type": "UInt64",
+          "default_type": "",
+          "default_expression": "",
+          "comment": "",
+          "codec_expression": "",
+          "ttl_expression": ""
+        },
+        {
+          "name": "mmdd",
+          "type": "String",
+          "default_type": "",
+          "default_expression": "",
+          "comment": "",
+          "codec_expression": "",
+          "ttl_expression": ""
+        },
+        {
+          "name": "month",
+          "type": "UInt8",
+          "default_type": "",
+          "default_expression": "",
+          "comment": "",
+          "codec_expression": "",
+          "ttl_expression": ""
+        },
+        {
+          "name": "release_id",
+          "type": "String",
+          "default_type": "",
+          "default_expression": "",
+          "comment": "",
+          "codec_expression": "",
+          "ttl_expression": ""
+        }
+      ]
+    },
+    {
+      "name": "ads_kpi_scorecard",
+      "engine": "MergeTree",
+      "partition_key": "",
+      "sorting_key": "merchant_key, metric",
+      "columns": [
+        {
+          "name": "merchant_key",
+          "type": "UInt32",
+          "default_type": "",
+          "default_expression": "",
+          "comment": "",
+          "codec_expression": "",
+          "ttl_expression": ""
+        },
+        {
+          "name": "metric",
+          "type": "LowCardinality(String)",
+          "default_type": "",
+          "default_expression": "",
+          "comment": "",
+          "codec_expression": "",
+          "ttl_expression": ""
+        },
+        {
+          "name": "period",
+          "type": "String",
+          "default_type": "",
+          "default_expression": "",
+          "comment": "",
+          "codec_expression": "",
+          "ttl_expression": ""
+        },
+        {
+          "name": "numerator",
+          "type": "UInt64",
+          "default_type": "",
+          "default_expression": "",
+          "comment": "",
+          "codec_expression": "",
+          "ttl_expression": ""
+        },
+        {
+          "name": "denominator",
+          "type": "Nullable(UInt64)",
+          "default_type": "",
+          "default_expression": "",
+          "comment": "",
+          "codec_expression": "",
+          "ttl_expression": ""
+        },
+        {
+          "name": "value",
+          "type": "Nullable(Float64)",
+          "default_type": "",
+          "default_expression": "",
+          "comment": "",
+          "codec_expression": "",
+          "ttl_expression": ""
+        },
+        {
+          "name": "baseline",
+          "type": "Nullable(Float64)",
+          "default_type": "",
+          "default_expression": "",
+          "comment": "",
+          "codec_expression": "",
+          "ttl_expression": ""
+        },
+        {
+          "name": "target",
+          "type": "Nullable(Float64)",
+          "default_type": "",
+          "default_expression": "",
+          "comment": "",
+          "codec_expression": "",
+          "ttl_expression": ""
+        },
+        {
+          "name": "status",
+          "type": "String",
+          "default_type": "",
+          "default_expression": "",
+          "comment": "",
+          "codec_expression": "",
+          "ttl_expression": ""
+        },
+        {
+          "name": "change",
+          "type": "Nullable(Float64)",
+          "default_type": "",
+          "default_expression": "",
+          "comment": "",
+          "codec_expression": "",
+          "ttl_expression": ""
+        },
+        {
+          "name": "trend_unit",
+          "type": "String",
+          "default_type": "",
+          "default_expression": "",
+          "comment": "",
+          "codec_expression": "",
+          "ttl_expression": ""
+        },
+        {
+          "name": "target_note",
+          "type": "String",
+          "default_type": "",
+          "default_expression": "",
+          "comment": "",
+          "codec_expression": "",
+          "ttl_expression": ""
+        },
+        {
+          "name": "owner",
+          "type": "String",
+          "default_type": "",
+          "default_expression": "",
+          "comment": "",
+          "codec_expression": "",
+          "ttl_expression": ""
+        },
+        {
+          "name": "release_id",
+          "type": "String",
+          "default_type": "",
+          "default_expression": "",
+          "comment": "",
+          "codec_expression": "",
+          "ttl_expression": ""
+        }
+      ]
+    },
+    {
+      "name": "ads_merchant_day",
+      "engine": "MergeTree",
+      "partition_key": "",
+      "sorting_key": "merchant_key, day_seq",
+      "columns": [
+        {
+          "name": "merchant_key",
+          "type": "UInt32",
+          "default_type": "",
+          "default_expression": "",
+          "comment": "",
+          "codec_expression": "",
+          "ttl_expression": ""
+        },
+        {
+          "name": "mmdd",
+          "type": "String",
+          "default_type": "",
+          "default_expression": "",
+          "comment": "",
+          "codec_expression": "",
+          "ttl_expression": ""
+        },
+        {
+          "name": "day_seq",
+          "type": "UInt16",
+          "default_type": "",
+          "default_expression": "",
+          "comment": "",
+          "codec_expression": "",
+          "ttl_expression": ""
+        },
+        {
+          "name": "month",
+          "type": "UInt8",
+          "default_type": "",
+          "default_expression": "",
+          "comment": "",
+          "codec_expression": "",
+          "ttl_expression": ""
+        },
+        {
+          "name": "active_users",
+          "type": "UInt64",
+          "default_type": "",
+          "default_expression": "",
+          "comment": "",
+          "codec_expression": "",
+          "ttl_expression": ""
+        },
+        {
+          "name": "purchase_users",
+          "type": "UInt64",
+          "default_type": "",
+          "default_expression": "",
+          "comment": "",
+          "codec_expression": "",
+          "ttl_expression": ""
+        },
+        {
+          "name": "purchase_user_share",
+          "type": "Float64",
+          "default_type": "",
+          "default_expression": "",
+          "comment": "",
+          "codec_expression": "",
+          "ttl_expression": ""
+        },
+        {
+          "name": "event_count",
+          "type": "UInt64",
+          "default_type": "",
+          "default_expression": "",
+          "comment": "",
+          "codec_expression": "",
+          "ttl_expression": ""
+        },
+        {
+          "name": "release_id",
+          "type": "String",
+          "default_type": "",
+          "default_expression": "",
+          "comment": "",
+          "codec_expression": "",
+          "ttl_expression": ""
+        }
+      ]
+    },
+    {
+      "name": "ads_merchant_month",
+      "engine": "MergeTree",
+      "partition_key": "",
+      "sorting_key": "merchant_key, month",
+      "columns": [
+        {
+          "name": "merchant_key",
+          "type": "UInt32",
+          "default_type": "",
+          "default_expression": "",
+          "comment": "",
+          "codec_expression": "",
+          "ttl_expression": ""
+        },
+        {
+          "name": "month",
+          "type": "UInt8",
+          "default_type": "",
+          "default_expression": "",
+          "comment": "",
+          "codec_expression": "",
+          "ttl_expression": ""
+        },
+        {
+          "name": "active_users",
+          "type": "UInt64",
+          "default_type": "",
+          "default_expression": "",
+          "comment": "",
+          "codec_expression": "",
+          "ttl_expression": ""
+        },
+        {
+          "name": "purchase_users",
+          "type": "UInt64",
+          "default_type": "",
+          "default_expression": "",
+          "comment": "",
+          "codec_expression": "",
+          "ttl_expression": ""
+        },
+        {
+          "name": "purchase_user_share",
+          "type": "Float64",
+          "default_type": "",
+          "default_expression": "",
+          "comment": "",
+          "codec_expression": "",
+          "ttl_expression": ""
+        },
+        {
+          "name": "event_count",
+          "type": "UInt64",
+          "default_type": "",
+          "default_expression": "",
+          "comment": "",
+          "codec_expression": "",
+          "ttl_expression": ""
+        },
+        {
+          "name": "release_id",
+          "type": "String",
+          "default_type": "",
+          "default_expression": "",
+          "comment": "",
+          "codec_expression": "",
+          "ttl_expression": ""
+        }
+      ]
+    },
+    {
+      "name": "ads_merchant_period",
+      "engine": "MergeTree",
+      "partition_key": "",
+      "sorting_key": "merchant_key",
+      "columns": [
+        {
+          "name": "merchant_key",
+          "type": "UInt32",
+          "default_type": "",
+          "default_expression": "",
+          "comment": "",
+          "codec_expression": "",
+          "ttl_expression": ""
+        },
+        {
+          "name": "active_users",
+          "type": "UInt64",
+          "default_type": "",
+          "default_expression": "",
+          "comment": "",
+          "codec_expression": "",
+          "ttl_expression": ""
+        },
+        {
+          "name": "purchase_users",
+          "type": "UInt64",
+          "default_type": "",
+          "default_expression": "",
+          "comment": "",
+          "codec_expression": "",
+          "ttl_expression": ""
+        },
+        {
+          "name": "purchase_user_share",
+          "type": "Float64",
+          "default_type": "",
+          "default_expression": "",
+          "comment": "",
+          "codec_expression": "",
+          "ttl_expression": ""
+        },
+        {
+          "name": "event_count",
+          "type": "UInt64",
+          "default_type": "",
+          "default_expression": "",
+          "comment": "",
+          "codec_expression": "",
+          "ttl_expression": ""
+        },
+        {
+          "name": "release_id",
+          "type": "String",
+          "default_type": "",
+          "default_expression": "",
+          "comment": "",
+          "codec_expression": "",
+          "ttl_expression": ""
+        }
+      ]
+    },
+    {
+      "name": "ads_merchant_return_7d",
+      "engine": "View",
+      "partition_key": "",
+      "sorting_key": "",
+      "columns": [
+        {
+          "name": "merchant_key",
+          "type": "UInt32",
+          "default_type": "",
+          "default_expression": "",
+          "comment": "",
+          "codec_expression": "",
+          "ttl_expression": ""
+        },
+        {
+          "name": "day_seq",
+          "type": "UInt16",
+          "default_type": "",
+          "default_expression": "",
+          "comment": "",
+          "codec_expression": "",
+          "ttl_expression": ""
+        },
+        {
+          "name": "eligible_users",
+          "type": "UInt64",
+          "default_type": "",
+          "default_expression": "",
+          "comment": "",
+          "codec_expression": "",
+          "ttl_expression": ""
+        },
+        {
+          "name": "returned_users",
+          "type": "UInt64",
+          "default_type": "",
+          "default_expression": "",
+          "comment": "",
+          "codec_expression": "",
+          "ttl_expression": ""
+        },
+        {
+          "name": "mmdd",
+          "type": "String",
+          "default_type": "",
+          "default_expression": "",
+          "comment": "",
+          "codec_expression": "",
+          "ttl_expression": ""
+        },
+        {
+          "name": "month",
+          "type": "UInt8",
+          "default_type": "",
+          "default_expression": "",
+          "comment": "",
+          "codec_expression": "",
+          "ttl_expression": ""
+        },
+        {
+          "name": "return_share",
+          "type": "Nullable(Float64)",
+          "default_type": "",
+          "default_expression": "",
+          "comment": "",
+          "codec_expression": "",
+          "ttl_expression": ""
+        },
+        {
+          "name": "release_id",
+          "type": "String",
+          "default_type": "",
+          "default_expression": "",
+          "comment": "",
+          "codec_expression": "",
+          "ttl_expression": ""
+        }
+      ]
+    },
+    {
+      "name": "ads_repeat_sample",
+      "engine": "View",
+      "partition_key": "",
+      "sorting_key": "",
+      "columns": [
+        {
+          "name": "merchant_key",
+          "type": "UInt32",
+          "default_type": "",
+          "default_expression": "",
+          "comment": "",
+          "codec_expression": "",
+          "ttl_expression": ""
+        },
+        {
+          "name": "labeled_pairs",
+          "type": "UInt64",
+          "default_type": "",
+          "default_expression": "",
+          "comment": "",
+          "codec_expression": "",
+          "ttl_expression": ""
+        },
+        {
+          "name": "positive_pairs",
+          "type": "UInt64",
+          "default_type": "",
+          "default_expression": "",
+          "comment": "",
+          "codec_expression": "",
+          "ttl_expression": ""
+        },
+        {
+          "name": "repeat_share",
+          "type": "Float64",
+          "default_type": "",
+          "default_expression": "",
+          "comment": "",
+          "codec_expression": "",
+          "ttl_expression": ""
+        },
+        {
+          "name": "release_id",
+          "type": "String",
+          "default_type": "",
+          "default_expression": "",
+          "comment": "",
+          "codec_expression": "",
+          "ttl_expression": ""
+        }
+      ]
+    },
+    {
+      "name": "ads_user_activity",
+      "engine": "View",
+      "partition_key": "",
+      "sorting_key": "",
+      "columns": [
+        {
+          "name": "user_key",
+          "type": "UInt32",
+          "default_type": "",
+          "default_expression": "",
+          "comment": "",
+          "codec_expression": "",
+          "ttl_expression": ""
+        },
+        {
+          "name": "day_seq",
+          "type": "UInt16",
+          "default_type": "",
+          "default_expression": "",
+          "comment": "",
+          "codec_expression": "",
+          "ttl_expression": ""
+        },
+        {
+          "name": "purchased",
+          "type": "UInt8",
+          "default_type": "",
+          "default_expression": "",
+          "comment": "",
+          "codec_expression": "",
+          "ttl_expression": ""
+        },
+        {
+          "name": "event_count",
+          "type": "UInt64",
+          "default_type": "",
+          "default_expression": "",
+          "comment": "",
+          "codec_expression": "",
+          "ttl_expression": ""
+        },
+        {
+          "name": "merchant_count",
+          "type": "UInt64",
+          "default_type": "",
+          "default_expression": "",
+          "comment": "",
+          "codec_expression": "",
+          "ttl_expression": ""
+        },
+        {
+          "name": "mmdd",
+          "type": "String",
+          "default_type": "",
+          "default_expression": "",
+          "comment": "",
+          "codec_expression": "",
+          "ttl_expression": ""
+        },
+        {
+          "name": "month",
+          "type": "UInt8",
+          "default_type": "",
+          "default_expression": "",
+          "comment": "",
+          "codec_expression": "",
+          "ttl_expression": ""
+        },
+        {
+          "name": "age_group",
+          "type": "String",
+          "default_type": "",
+          "default_expression": "",
+          "comment": "",
+          "codec_expression": "",
+          "ttl_expression": ""
+        },
+        {
+          "name": "gender_group",
+          "type": "String",
+          "default_type": "",
+          "default_expression": "",
+          "comment": "",
+          "codec_expression": "",
+          "ttl_expression": ""
+        },
+        {
+          "name": "release_id",
+          "type": "String",
+          "default_type": "",
+          "default_expression": "",
+          "comment": "",
+          "codec_expression": "",
+          "ttl_expression": ""
+        }
+      ]
+    },
+    {
+      "name": "ads_user_age_day",
+      "engine": "MergeTree",
+      "partition_key": "",
+      "sorting_key": "mmdd, age_group, gender_group",
+      "columns": [
+        {
+          "name": "mmdd",
+          "type": "String",
+          "default_type": "",
+          "default_expression": "",
+          "comment": "",
+          "codec_expression": "",
+          "ttl_expression": ""
+        },
+        {
+          "name": "age_group",
+          "type": "String",
+          "default_type": "",
+          "default_expression": "",
+          "comment": "",
+          "codec_expression": "",
+          "ttl_expression": ""
+        },
+        {
+          "name": "gender_group",
+          "type": "String",
+          "default_type": "",
+          "default_expression": "",
+          "comment": "",
+          "codec_expression": "",
+          "ttl_expression": ""
+        },
+        {
+          "name": "active_users",
+          "type": "UInt64",
+          "default_type": "",
+          "default_expression": "",
+          "comment": "",
+          "codec_expression": "",
+          "ttl_expression": ""
+        },
+        {
+          "name": "purchase_users",
+          "type": "UInt64",
+          "default_type": "",
+          "default_expression": "",
+          "comment": "",
+          "codec_expression": "",
+          "ttl_expression": ""
+        },
+        {
+          "name": "release_id",
+          "type": "String",
+          "default_type": "",
+          "default_expression": "",
+          "comment": "",
+          "codec_expression": "",
+          "ttl_expression": ""
+        }
+      ]
+    },
+    {
+      "name": "dim_action",
+      "engine": "MergeTree",
+      "partition_key": "",
+      "sorting_key": "action_key",
+      "columns": [
+        {
+          "name": "action_key",
+          "type": "UInt8",
+          "default_type": "",
+          "default_expression": "",
+          "comment": "",
+          "codec_expression": "",
+          "ttl_expression": ""
+        },
+        {
+          "name": "action_name",
+          "type": "String",
+          "default_type": "",
+          "default_expression": "",
+          "comment": "",
+          "codec_expression": "",
+          "ttl_expression": ""
+        }
+      ]
+    },
+    {
+      "name": "dim_brand",
+      "engine": "MergeTree",
+      "partition_key": "",
+      "sorting_key": "brand_key",
+      "columns": [
+        {
+          "name": "brand_key",
+          "type": "UInt32",
+          "default_type": "",
+          "default_expression": "",
+          "comment": "",
+          "codec_expression": "",
+          "ttl_expression": ""
+        }
+      ]
+    },
+    {
+      "name": "dim_category",
+      "engine": "MergeTree",
+      "partition_key": "",
+      "sorting_key": "category_key",
+      "columns": [
+        {
+          "name": "category_key",
+          "type": "UInt32",
+          "default_type": "",
+          "default_expression": "",
+          "comment": "",
+          "codec_expression": "",
+          "ttl_expression": ""
+        }
+      ]
+    },
+    {
+      "name": "dim_day",
+      "engine": "MergeTree",
+      "partition_key": "",
+      "sorting_key": "day_seq",
+      "columns": [
+        {
+          "name": "day_seq",
+          "type": "UInt16",
+          "default_type": "",
+          "default_expression": "",
+          "comment": "",
+          "codec_expression": "",
+          "ttl_expression": ""
+        },
+        {
+          "name": "mmdd",
+          "type": "String",
+          "default_type": "",
+          "default_expression": "",
+          "comment": "",
+          "codec_expression": "",
+          "ttl_expression": ""
+        },
+        {
+          "name": "month",
+          "type": "UInt8",
+          "default_type": "",
+          "default_expression": "",
+          "comment": "",
+          "codec_expression": "",
+          "ttl_expression": ""
+        },
+        {
+          "name": "day",
+          "type": "UInt8",
+          "default_type": "",
+          "default_expression": "",
+          "comment": "",
+          "codec_expression": "",
+          "ttl_expression": ""
+        },
+        {
+          "name": "month_label",
+          "type": "String",
+          "default_type": "",
+          "default_expression": "",
+          "comment": "",
+          "codec_expression": "",
+          "ttl_expression": ""
+        },
+        {
+          "name": "days_to_peak",
+          "type": "UInt16",
+          "default_type": "",
+          "default_expression": "",
+          "comment": "",
+          "codec_expression": "",
+          "ttl_expression": ""
+        },
+        {
+          "name": "is_peak",
+          "type": "UInt8",
+          "default_type": "",
+          "default_expression": "",
+          "comment": "",
+          "codec_expression": "",
+          "ttl_expression": ""
+        },
+        {
+          "name": "in_loaded_range",
+          "type": "UInt8",
+          "default_type": "",
+          "default_expression": "",
+          "comment": "",
+          "codec_expression": "",
+          "ttl_expression": ""
+        },
+        {
+          "name": "return_window_complete",
+          "type": "UInt8",
+          "default_type": "",
+          "default_expression": "",
+          "comment": "",
+          "codec_expression": "",
+          "ttl_expression": ""
+        },
+        {
+          "name": "coverage_note",
+          "type": "String",
+          "default_type": "",
+          "default_expression": "",
+          "comment": "",
+          "codec_expression": "",
+          "ttl_expression": ""
+        }
+      ]
+    },
+    {
+      "name": "dim_item",
+      "engine": "MergeTree",
+      "partition_key": "",
+      "sorting_key": "item_key",
+      "columns": [
+        {
+          "name": "item_key",
+          "type": "UInt32",
+          "default_type": "",
+          "default_expression": "",
+          "comment": "",
+          "codec_expression": "",
+          "ttl_expression": ""
+        }
+      ]
+    },
+    {
+      "name": "dim_merchant",
+      "engine": "MergeTree",
+      "partition_key": "",
+      "sorting_key": "merchant_key",
+      "columns": [
+        {
+          "name": "merchant_key",
+          "type": "UInt32",
+          "default_type": "",
+          "default_expression": "",
+          "comment": "",
+          "codec_expression": "",
+          "ttl_expression": ""
+        },
+        {
+          "name": "has_behavior",
+          "type": "UInt8",
+          "default_type": "",
+          "default_expression": "",
+          "comment": "",
+          "codec_expression": "",
+          "ttl_expression": ""
+        },
+        {
+          "name": "has_label",
+          "type": "UInt8",
+          "default_type": "",
+          "default_expression": "",
+          "comment": "",
+          "codec_expression": "",
+          "ttl_expression": ""
+        }
+      ]
+    },
+    {
+      "name": "dim_user",
+      "engine": "MergeTree",
+      "partition_key": "",
+      "sorting_key": "user_key",
+      "columns": [
+        {
+          "name": "user_key",
+          "type": "UInt32",
+          "default_type": "",
+          "default_expression": "",
+          "comment": "",
+          "codec_expression": "",
+          "ttl_expression": ""
+        },
+        {
+          "name": "age_code",
+          "type": "UInt8",
+          "default_type": "",
+          "default_expression": "",
+          "comment": "",
+          "codec_expression": "",
+          "ttl_expression": ""
+        },
+        {
+          "name": "age_group",
+          "type": "String",
+          "default_type": "",
+          "default_expression": "",
+          "comment": "",
+          "codec_expression": "",
+          "ttl_expression": ""
+        },
+        {
+          "name": "gender_code",
+          "type": "UInt8",
+          "default_type": "",
+          "default_expression": "",
+          "comment": "",
+          "codec_expression": "",
+          "ttl_expression": ""
+        },
+        {
+          "name": "gender_group",
+          "type": "String",
+          "default_type": "",
+          "default_expression": "",
+          "comment": "",
+          "codec_expression": "",
+          "ttl_expression": ""
+        },
+        {
+          "name": "source_row",
+          "type": "UInt64",
+          "default_type": "",
+          "default_expression": "",
+          "comment": "",
+          "codec_expression": "",
+          "ttl_expression": ""
+        }
+      ]
+    },
+    {
+      "name": "dwd_behavior",
+      "engine": "MergeTree",
+      "partition_key": "substring(mmdd, 1, 2)",
+      "sorting_key": "merchant_key, day_seq, user_key, source_row",
+      "columns": [
+        {
+          "name": "source_row",
+          "type": "UInt64",
+          "default_type": "",
+          "default_expression": "",
+          "comment": "",
+          "codec_expression": "",
+          "ttl_expression": ""
+        },
+        {
+          "name": "merchant_key",
+          "type": "UInt32",
+          "default_type": "",
+          "default_expression": "",
+          "comment": "",
+          "codec_expression": "",
+          "ttl_expression": ""
+        },
+        {
+          "name": "user_key",
+          "type": "UInt32",
+          "default_type": "",
+          "default_expression": "",
+          "comment": "",
+          "codec_expression": "",
+          "ttl_expression": ""
+        },
+        {
+          "name": "item_key",
+          "type": "UInt32",
+          "default_type": "",
+          "default_expression": "",
+          "comment": "",
+          "codec_expression": "",
+          "ttl_expression": ""
+        },
+        {
+          "name": "category_key",
+          "type": "UInt32",
+          "default_type": "",
+          "default_expression": "",
+          "comment": "",
+          "codec_expression": "",
+          "ttl_expression": ""
+        },
+        {
+          "name": "brand_key",
+          "type": "UInt32",
+          "default_type": "",
+          "default_expression": "",
+          "comment": "",
+          "codec_expression": "",
+          "ttl_expression": ""
+        },
+        {
+          "name": "mmdd",
+          "type": "FixedString(4)",
+          "default_type": "",
+          "default_expression": "",
+          "comment": "",
+          "codec_expression": "",
+          "ttl_expression": ""
+        },
+        {
+          "name": "day_seq",
+          "type": "UInt16",
+          "default_type": "",
+          "default_expression": "",
+          "comment": "",
+          "codec_expression": "",
+          "ttl_expression": ""
+        },
+        {
+          "name": "action_key",
+          "type": "UInt8",
+          "default_type": "",
+          "default_expression": "",
+          "comment": "",
+          "codec_expression": "",
+          "ttl_expression": ""
+        },
+        {
+          "name": "source_file",
+          "type": "LowCardinality(String)",
+          "default_type": "DEFAULT",
+          "default_expression": "'user_log_format1.csv'",
+          "comment": "",
+          "codec_expression": "",
+          "ttl_expression": ""
+        },
+        {
+          "name": "batch_id",
+          "type": "String",
+          "default_type": "DEFAULT",
+          "default_expression": "'09c7cff751ea2407bbd5'",
+          "comment": "",
+          "codec_expression": "",
+          "ttl_expression": ""
+        }
+      ]
+    },
+    {
+      "name": "dwd_behavior_quarantine",
+      "engine": "MergeTree",
+      "partition_key": "",
+      "sorting_key": "source_row",
+      "columns": [
+        {
+          "name": "source_row",
+          "type": "UInt64",
+          "default_type": "",
+          "default_expression": "",
+          "comment": "",
+          "codec_expression": "",
+          "ttl_expression": ""
+        },
+        {
+          "name": "user_id",
+          "type": "String",
+          "default_type": "",
+          "default_expression": "",
+          "comment": "",
+          "codec_expression": "",
+          "ttl_expression": ""
+        },
+        {
+          "name": "item_id",
+          "type": "String",
+          "default_type": "",
+          "default_expression": "",
+          "comment": "",
+          "codec_expression": "",
+          "ttl_expression": ""
+        },
+        {
+          "name": "cat_id",
+          "type": "String",
+          "default_type": "",
+          "default_expression": "",
+          "comment": "",
+          "codec_expression": "",
+          "ttl_expression": ""
+        },
+        {
+          "name": "seller_id",
+          "type": "String",
+          "default_type": "",
+          "default_expression": "",
+          "comment": "",
+          "codec_expression": "",
+          "ttl_expression": ""
+        },
+        {
+          "name": "brand_id",
+          "type": "String",
+          "default_type": "",
+          "default_expression": "",
+          "comment": "",
+          "codec_expression": "",
+          "ttl_expression": ""
+        },
+        {
+          "name": "time_stamp",
+          "type": "String",
+          "default_type": "",
+          "default_expression": "",
+          "comment": "",
+          "codec_expression": "",
+          "ttl_expression": ""
+        },
+        {
+          "name": "action_type",
+          "type": "String",
+          "default_type": "",
+          "default_expression": "",
+          "comment": "",
+          "codec_expression": "",
+          "ttl_expression": ""
+        },
+        {
+          "name": "source_file",
+          "type": "LowCardinality(String)",
+          "default_type": "",
+          "default_expression": "",
+          "comment": "",
+          "codec_expression": "",
+          "ttl_expression": ""
+        },
+        {
+          "name": "batch_id",
+          "type": "String",
+          "default_type": "",
+          "default_expression": "",
+          "comment": "",
+          "codec_expression": "",
+          "ttl_expression": ""
+        },
+        {
+          "name": "reason",
+          "type": "String",
+          "default_type": "",
+          "default_expression": "",
+          "comment": "",
+          "codec_expression": "",
+          "ttl_expression": ""
+        }
+      ]
+    },
+    {
+      "name": "dwd_repeat_label",
+      "engine": "MergeTree",
+      "partition_key": "",
+      "sorting_key": "merchant_key, user_key",
+      "columns": [
+        {
+          "name": "source_row",
+          "type": "UInt64",
+          "default_type": "",
+          "default_expression": "",
+          "comment": "",
+          "codec_expression": "",
+          "ttl_expression": ""
+        },
+        {
+          "name": "user_key",
+          "type": "UInt32",
+          "default_type": "",
+          "default_expression": "",
+          "comment": "",
+          "codec_expression": "",
+          "ttl_expression": ""
+        },
+        {
+          "name": "merchant_key",
+          "type": "UInt32",
+          "default_type": "",
+          "default_expression": "",
+          "comment": "",
+          "codec_expression": "",
+          "ttl_expression": ""
+        },
+        {
+          "name": "repeated",
+          "type": "UInt8",
+          "default_type": "",
+          "default_expression": "",
+          "comment": "",
+          "codec_expression": "",
+          "ttl_expression": ""
+        },
+        {
+          "name": "source_file",
+          "type": "LowCardinality(String)",
+          "default_type": "",
+          "default_expression": "",
+          "comment": "",
+          "codec_expression": "",
+          "ttl_expression": ""
+        },
+        {
+          "name": "batch_id",
+          "type": "String",
+          "default_type": "",
+          "default_expression": "",
+          "comment": "",
+          "codec_expression": "",
+          "ttl_expression": ""
+        }
+      ]
+    },
+    {
+      "name": "dws_category_brand_day",
+      "engine": "MergeTree",
+      "partition_key": "",
+      "sorting_key": "merchant_key, day_seq, category_key, brand_key",
+      "columns": [
+        {
+          "name": "merchant_key",
+          "type": "UInt32",
+          "default_type": "",
+          "default_expression": "",
+          "comment": "",
+          "codec_expression": "",
+          "ttl_expression": ""
+        },
+        {
+          "name": "day_seq",
+          "type": "UInt16",
+          "default_type": "",
+          "default_expression": "",
+          "comment": "",
+          "codec_expression": "",
+          "ttl_expression": ""
+        },
+        {
+          "name": "category_key",
+          "type": "UInt32",
+          "default_type": "",
+          "default_expression": "",
+          "comment": "",
+          "codec_expression": "",
+          "ttl_expression": ""
+        },
+        {
+          "name": "brand_key",
+          "type": "UInt32",
+          "default_type": "",
+          "default_expression": "",
+          "comment": "",
+          "codec_expression": "",
+          "ttl_expression": ""
+        },
+        {
+          "name": "event_count",
+          "type": "UInt64",
+          "default_type": "",
+          "default_expression": "",
+          "comment": "",
+          "codec_expression": "",
+          "ttl_expression": ""
+        },
+        {
+          "name": "purchase_event_count",
+          "type": "UInt64",
+          "default_type": "",
+          "default_expression": "",
+          "comment": "",
+          "codec_expression": "",
+          "ttl_expression": ""
+        }
+      ]
+    },
+    {
+      "name": "dws_merchant_repeat",
+      "engine": "MergeTree",
+      "partition_key": "",
+      "sorting_key": "merchant_key",
+      "columns": [
+        {
+          "name": "merchant_key",
+          "type": "UInt32",
+          "default_type": "",
+          "default_expression": "",
+          "comment": "",
+          "codec_expression": "",
+          "ttl_expression": ""
+        },
+        {
+          "name": "labeled_pairs",
+          "type": "UInt64",
+          "default_type": "",
+          "default_expression": "",
+          "comment": "",
+          "codec_expression": "",
+          "ttl_expression": ""
+        },
+        {
+          "name": "positive_pairs",
+          "type": "UInt64",
+          "default_type": "",
+          "default_expression": "",
+          "comment": "",
+          "codec_expression": "",
+          "ttl_expression": ""
+        }
+      ]
+    },
+    {
+      "name": "dws_merchant_return_7d",
+      "engine": "MergeTree",
+      "partition_key": "",
+      "sorting_key": "merchant_key, day_seq",
+      "columns": [
+        {
+          "name": "merchant_key",
+          "type": "UInt32",
+          "default_type": "",
+          "default_expression": "",
+          "comment": "",
+          "codec_expression": "",
+          "ttl_expression": ""
+        },
+        {
+          "name": "day_seq",
+          "type": "UInt16",
+          "default_type": "",
+          "default_expression": "",
+          "comment": "",
+          "codec_expression": "",
+          "ttl_expression": ""
+        },
+        {
+          "name": "eligible_users",
+          "type": "UInt64",
+          "default_type": "",
+          "default_expression": "",
+          "comment": "",
+          "codec_expression": "",
+          "ttl_expression": ""
+        },
+        {
+          "name": "returned_users",
+          "type": "UInt64",
+          "default_type": "",
+          "default_expression": "",
+          "comment": "",
+          "codec_expression": "",
+          "ttl_expression": ""
+        }
+      ]
+    },
+    {
+      "name": "dws_merchant_user_day",
+      "engine": "MergeTree",
+      "partition_key": "",
+      "sorting_key": "merchant_key, user_key, day_seq",
+      "columns": [
+        {
+          "name": "merchant_key",
+          "type": "UInt32",
+          "default_type": "",
+          "default_expression": "",
+          "comment": "",
+          "codec_expression": "",
+          "ttl_expression": ""
+        },
+        {
+          "name": "user_key",
+          "type": "UInt32",
+          "default_type": "",
+          "default_expression": "",
+          "comment": "",
+          "codec_expression": "",
+          "ttl_expression": ""
+        },
+        {
+          "name": "day_seq",
+          "type": "UInt16",
+          "default_type": "",
+          "default_expression": "",
+          "comment": "",
+          "codec_expression": "",
+          "ttl_expression": ""
+        },
+        {
+          "name": "purchased",
+          "type": "UInt8",
+          "default_type": "",
+          "default_expression": "",
+          "comment": "",
+          "codec_expression": "",
+          "ttl_expression": ""
+        },
+        {
+          "name": "event_count",
+          "type": "UInt64",
+          "default_type": "",
+          "default_expression": "",
+          "comment": "",
+          "codec_expression": "",
+          "ttl_expression": ""
+        }
+      ]
+    },
+    {
+      "name": "dws_return_7d_bucket",
+      "engine": "MergeTree",
+      "partition_key": "",
+      "sorting_key": "bucket, merchant_key, day_seq",
+      "columns": [
+        {
+          "name": "bucket",
+          "type": "UInt8",
+          "default_type": "",
+          "default_expression": "",
+          "comment": "",
+          "codec_expression": "",
+          "ttl_expression": ""
+        },
+        {
+          "name": "merchant_key",
+          "type": "UInt32",
+          "default_type": "",
+          "default_expression": "",
+          "comment": "",
+          "codec_expression": "",
+          "ttl_expression": ""
+        },
+        {
+          "name": "day_seq",
+          "type": "UInt16",
+          "default_type": "",
+          "default_expression": "",
+          "comment": "",
+          "codec_expression": "",
+          "ttl_expression": ""
+        },
+        {
+          "name": "eligible_users",
+          "type": "UInt64",
+          "default_type": "",
+          "default_expression": "",
+          "comment": "",
+          "codec_expression": "",
+          "ttl_expression": ""
+        },
+        {
+          "name": "returned_users",
+          "type": "UInt64",
+          "default_type": "",
+          "default_expression": "",
+          "comment": "",
+          "codec_expression": "",
+          "ttl_expression": ""
+        }
+      ]
+    },
+    {
+      "name": "dws_user_day",
+      "engine": "MergeTree",
+      "partition_key": "",
+      "sorting_key": "day_seq, user_key",
+      "columns": [
+        {
+          "name": "user_key",
+          "type": "UInt32",
+          "default_type": "",
+          "default_expression": "",
+          "comment": "",
+          "codec_expression": "",
+          "ttl_expression": ""
+        },
+        {
+          "name": "day_seq",
+          "type": "UInt16",
+          "default_type": "",
+          "default_expression": "",
+          "comment": "",
+          "codec_expression": "",
+          "ttl_expression": ""
+        },
+        {
+          "name": "purchased",
+          "type": "UInt8",
+          "default_type": "",
+          "default_expression": "",
+          "comment": "",
+          "codec_expression": "",
+          "ttl_expression": ""
+        },
+        {
+          "name": "event_count",
+          "type": "UInt64",
+          "default_type": "",
+          "default_expression": "",
+          "comment": "",
+          "codec_expression": "",
+          "ttl_expression": ""
+        },
+        {
+          "name": "merchant_count",
+          "type": "UInt64",
+          "default_type": "",
+          "default_expression": "",
+          "comment": "",
+          "codec_expression": "",
+          "ttl_expression": ""
+        }
+      ]
+    },
+    {
+      "name": "ods_behavior",
+      "engine": "MergeTree",
+      "partition_key": "",
+      "sorting_key": "source_row",
+      "columns": [
+        {
+          "name": "source_row",
+          "type": "UInt64",
+          "default_type": "",
+          "default_expression": "",
+          "comment": "",
+          "codec_expression": "",
+          "ttl_expression": ""
+        },
+        {
+          "name": "user_id",
+          "type": "String",
+          "default_type": "",
+          "default_expression": "",
+          "comment": "",
+          "codec_expression": "",
+          "ttl_expression": ""
+        },
+        {
+          "name": "item_id",
+          "type": "String",
+          "default_type": "",
+          "default_expression": "",
+          "comment": "",
+          "codec_expression": "",
+          "ttl_expression": ""
+        },
+        {
+          "name": "cat_id",
+          "type": "String",
+          "default_type": "",
+          "default_expression": "",
+          "comment": "",
+          "codec_expression": "",
+          "ttl_expression": ""
+        },
+        {
+          "name": "seller_id",
+          "type": "String",
+          "default_type": "",
+          "default_expression": "",
+          "comment": "",
+          "codec_expression": "",
+          "ttl_expression": ""
+        },
+        {
+          "name": "brand_id",
+          "type": "String",
+          "default_type": "",
+          "default_expression": "",
+          "comment": "",
+          "codec_expression": "",
+          "ttl_expression": ""
+        },
+        {
+          "name": "time_stamp",
+          "type": "String",
+          "default_type": "",
+          "default_expression": "",
+          "comment": "",
+          "codec_expression": "",
+          "ttl_expression": ""
+        },
+        {
+          "name": "action_type",
+          "type": "String",
+          "default_type": "",
+          "default_expression": "",
+          "comment": "",
+          "codec_expression": "",
+          "ttl_expression": ""
+        },
+        {
+          "name": "source_file",
+          "type": "LowCardinality(String)",
+          "default_type": "DEFAULT",
+          "default_expression": "'user_log_format1.csv'",
+          "comment": "",
+          "codec_expression": "",
+          "ttl_expression": ""
+        },
+        {
+          "name": "batch_id",
+          "type": "String",
+          "default_type": "DEFAULT",
+          "default_expression": "'09c7cff751ea2407bbd5'",
+          "comment": "",
+          "codec_expression": "",
+          "ttl_expression": ""
+        }
+      ]
+    },
+    {
+      "name": "ods_label",
+      "engine": "MergeTree",
+      "partition_key": "",
+      "sorting_key": "source_row",
+      "columns": [
+        {
+          "name": "source_row",
+          "type": "UInt64",
+          "default_type": "",
+          "default_expression": "",
+          "comment": "",
+          "codec_expression": "",
+          "ttl_expression": ""
+        },
+        {
+          "name": "user_id",
+          "type": "String",
+          "default_type": "",
+          "default_expression": "",
+          "comment": "",
+          "codec_expression": "",
+          "ttl_expression": ""
+        },
+        {
+          "name": "merchant_id",
+          "type": "String",
+          "default_type": "",
+          "default_expression": "",
+          "comment": "",
+          "codec_expression": "",
+          "ttl_expression": ""
+        },
+        {
+          "name": "label",
+          "type": "String",
+          "default_type": "",
+          "default_expression": "",
+          "comment": "",
+          "codec_expression": "",
+          "ttl_expression": ""
+        },
+        {
+          "name": "source_file",
+          "type": "LowCardinality(String)",
+          "default_type": "DEFAULT",
+          "default_expression": "'train_format1.csv'",
+          "comment": "",
+          "codec_expression": "",
+          "ttl_expression": ""
+        },
+        {
+          "name": "batch_id",
+          "type": "String",
+          "default_type": "DEFAULT",
+          "default_expression": "'09c7cff751ea2407bbd5'",
+          "comment": "",
+          "codec_expression": "",
+          "ttl_expression": ""
+        }
+      ]
+    },
+    {
+      "name": "ods_user",
+      "engine": "MergeTree",
+      "partition_key": "",
+      "sorting_key": "source_row",
+      "columns": [
+        {
+          "name": "source_row",
+          "type": "UInt64",
+          "default_type": "",
+          "default_expression": "",
+          "comment": "",
+          "codec_expression": "",
+          "ttl_expression": ""
+        },
+        {
+          "name": "user_id",
+          "type": "String",
+          "default_type": "",
+          "default_expression": "",
+          "comment": "",
+          "codec_expression": "",
+          "ttl_expression": ""
+        },
+        {
+          "name": "age_range",
+          "type": "String",
+          "default_type": "",
+          "default_expression": "",
+          "comment": "",
+          "codec_expression": "",
+          "ttl_expression": ""
+        },
+        {
+          "name": "gender",
+          "type": "String",
+          "default_type": "",
+          "default_expression": "",
+          "comment": "",
+          "codec_expression": "",
+          "ttl_expression": ""
+        },
+        {
+          "name": "source_file",
+          "type": "LowCardinality(String)",
+          "default_type": "DEFAULT",
+          "default_expression": "'user_info_format1.csv'",
+          "comment": "",
+          "codec_expression": "",
+          "ttl_expression": ""
+        },
+        {
+          "name": "batch_id",
+          "type": "String",
+          "default_type": "DEFAULT",
+          "default_expression": "'09c7cff751ea2407bbd5'",
+          "comment": "",
+          "codec_expression": "",
+          "ttl_expression": ""
+        }
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "table": "ads_kpi_scorecard",
+      "partition": "tuple()",
+      "name": "all_1_1_0",
+      "rows": 19980,
+      "bytes_on_disk": 643163,
+      "path": "/var/lib/clickhouse/store/11e/11e00ed5-ae9b-4bcd-af6f-1adbed781476/all_1_1_0/"
+    },
+    {
+      "table": "ads_merchant_day",
+      "partition": "tuple()",
+      "name": "all_1_1_0",
+      "rows": 790630,
+      "bytes_on_disk": 8700212,
+      "path": "/var/lib/clickhouse/store/ebf/ebf0df5b-e946-4de6-a442-a1a1dd94e443/all_1_1_0/"
+    },
+    {
+      "table": "ads_merchant_month",
+      "partition": "tuple()",
+      "name": "all_1_1_0",
+      "rows": 33319,
+      "bytes_on_disk": 575700,
+      "path": "/var/lib/clickhouse/store/18b/18b4950a-cf5d-40d6-8f9f-bbc7b6cff8c3/all_1_1_0/"
+    },
+    {
+      "table": "ads_merchant_period",
+      "partition": "tuple()",
+      "name": "all_1_1_0",
+      "rows": 4995,
+      "bytes_on_disk": 130790,
+      "path": "/var/lib/clickhouse/store/613/61331be8-5c48-4b9b-8efd-ba6a6e8ba5f2/all_1_1_0/"
+    },
+    {
+      "table": "ads_user_age_day",
+      "partition": "tuple()",
+      "name": "all_1_1_0",
+      "rows": 4602,
+      "bytes_on_disk": 44387,
+      "path": "/var/lib/clickhouse/store/3a0/3a0c977a-b8d5-4aac-b217-270f9160652b/all_1_1_0/"
+    },
+    {
+      "table": "dim_action",
+      "partition": "tuple()",
+      "name": "all_1_1_0",
+      "rows": 4,
+      "bytes_on_disk": 803,
+      "path": "/var/lib/clickhouse/store/f58/f5852aad-eceb-470a-b3a4-eb40af0bdc9f/all_1_1_0/"
+    },
+    {
+      "table": "dim_brand",
+      "partition": "tuple()",
+      "name": "all_1_1_0",
+      "rows": 8444,
+      "bytes_on_disk": 37449,
+      "path": "/var/lib/clickhouse/store/ab4/ab4936a1-ac7e-40cc-a15a-6cabd2d29fea/all_1_1_0/"
+    },
+    {
+      "table": "dim_category",
+      "partition": "tuple()",
+      "name": "all_1_1_0",
+      "rows": 1658,
+      "bytes_on_disk": 9430,
+      "path": "/var/lib/clickhouse/store/ddb/ddb9a754-6cf7-4651-a57c-42dc1be04dc0/all_1_1_0/"
+    },
+    {
+      "table": "dim_day",
+      "partition": "tuple()",
+      "name": "all_1_1_0",
+      "rows": 185,
+      "bytes_on_disk": 7189,
+      "path": "/var/lib/clickhouse/store/bd6/bd6c2d58-4c3a-4b48-9be1-fc9aba13840f/all_1_1_0/"
+    },
+    {
+      "table": "dim_item",
+      "partition": "tuple()",
+      "name": "all_1_1_0",
+      "rows": 1052020,
+      "bytes_on_disk": 4232361,
+      "path": "/var/lib/clickhouse/store/8a7/8a724409-d89b-45d3-9bbf-14964920d71a/all_1_1_0/"
+    },
+    {
+      "table": "dim_item",
+      "partition": "tuple()",
+      "name": "all_2_2_0",
+      "rows": 38370,
+      "bytes_on_disk": 157836,
+      "path": "/var/lib/clickhouse/store/8a7/8a724409-d89b-45d3-9bbf-14964920d71a/all_2_2_0/"
+    },
+    {
+      "table": "dim_merchant",
+      "partition": "tuple()",
+      "name": "all_1_1_0",
+      "rows": 4995,
+      "bytes_on_disk": 26919,
+      "path": "/var/lib/clickhouse/store/aab/aab57d31-c1b0-4ffc-a90b-ba01bbdeaf29/all_1_1_0/"
+    },
+    {
+      "table": "dim_user",
+      "partition": "tuple()",
+      "name": "all_1_1_0",
+      "rows": 424170,
+      "bytes_on_disk": 6225544,
+      "path": "/var/lib/clickhouse/store/26c/26c78773-e08b-4a7f-af38-091e1471af47/all_1_1_0/"
+    },
+    {
+      "table": "dwd_behavior",
+      "partition": "05",
+      "name": "9b0d78974bc5d0645b88e009a0268da1_210_318_2",
+      "rows": 893035,
+      "bytes_on_disk": 10201002,
+      "path": "/var/lib/clickhouse/store/bcc/bcc0ce59-46ac-4db0-aba4-2e4953affad4/9b0d78974bc5d0645b88e009a0268da1_210_318_2/"
+    },
+    {
+      "table": "dwd_behavior",
+      "partition": "05",
+      "name": "9b0d78974bc5d0645b88e009a0268da1_2_119_2",
+      "rows": 908619,
+      "bytes_on_disk": 10362313,
+      "path": "/var/lib/clickhouse/store/bcc/bcc0ce59-46ac-4db0-aba4-2e4953affad4/9b0d78974bc5d0645b88e009a0268da1_2_119_2/"
+    },
+    {
+      "table": "dwd_behavior",
+      "partition": "05",
+      "name": "9b0d78974bc5d0645b88e009a0268da1_124_203_2",
+      "rows": 636258,
+      "bytes_on_disk": 7368185,
+      "path": "/var/lib/clickhouse/store/bcc/bcc0ce59-46ac-4db0-aba4-2e4953affad4/9b0d78974bc5d0645b88e009a0268da1_124_203_2/"
+    },
+    {
+      "table": "dwd_behavior",
+      "partition": "05",
+      "name": "9b0d78974bc5d0645b88e009a0268da1_368_368_0",
+      "rows": 6453,
+      "bytes_on_disk": 118702,
+      "path": "/var/lib/clickhouse/store/bcc/bcc0ce59-46ac-4db0-aba4-2e4953affad4/9b0d78974bc5d0645b88e009a0268da1_368_368_0/"
+    },
+    {
+      "table": "dwd_behavior",
+      "partition": "05",
+      "name": "9b0d78974bc5d0645b88e009a0268da1_329_364_1",
+      "rows": 321301,
+      "bytes_on_disk": 3856745,
+      "path": "/var/lib/clickhouse/store/bcc/bcc0ce59-46ac-4db0-aba4-2e4953affad4/9b0d78974bc5d0645b88e009a0268da1_329_364_1/"
+    },
+    {
+      "table": "dwd_behavior",
+      "partition": "06",
+      "name": "e39a0dc306220cea0a0455d4b7db5124_371_371_0",
+      "rows": 21279,
+      "bytes_on_disk": 311445,
+      "path": "/var/lib/clickhouse/store/bcc/bcc0ce59-46ac-4db0-aba4-2e4953affad4/e39a0dc306220cea0a0455d4b7db5124_371_371_0/"
+    },
+    {
+      "table": "dwd_behavior",
+      "partition": "06",
+      "name": "e39a0dc306220cea0a0455d4b7db5124_6_158_2",
+      "rows": 2791516,
+      "bytes_on_disk": 30447928,
+      "path": "/var/lib/clickhouse/store/bcc/bcc0ce59-46ac-4db0-aba4-2e4953affad4/e39a0dc306220cea0a0455d4b7db5124_6_158_2/"
+    },
+    {
+      "table": "dwd_behavior",
+      "partition": "06",
+      "name": "e39a0dc306220cea0a0455d4b7db5124_163_322_2",
+      "rows": 2811659,
+      "bytes_on_disk": 30620339,
+      "path": "/var/lib/clickhouse/store/bcc/bcc0ce59-46ac-4db0-aba4-2e4953affad4/e39a0dc306220cea0a0455d4b7db5124_163_322_2/"
+    },
+    {
+      "table": "dwd_behavior",
+      "partition": "06",
+      "name": "e39a0dc306220cea0a0455d4b7db5124_328_358_1",
+      "rows": 732285,
+      "bytes_on_disk": 8367585,
+      "path": "/var/lib/clickhouse/store/bcc/bcc0ce59-46ac-4db0-aba4-2e4953affad4/e39a0dc306220cea0a0455d4b7db5124_328_358_1/"
+    },
+    {
+      "table": "dwd_behavior",
+      "partition": "07",
+      "name": "8b9a7dee15e46ea75bfbb976d07fb3cd_156_276_2",
+      "rows": 1676544,
+      "bytes_on_disk": 18842910,
+      "path": "/var/lib/clickhouse/store/bcc/bcc0ce59-46ac-4db0-aba4-2e4953affad4/8b9a7dee15e46ea75bfbb976d07fb3cd_156_276_2/"
+    },
+    {
+      "table": "dwd_behavior",
+      "partition": "07",
+      "name": "8b9a7dee15e46ea75bfbb976d07fb3cd_285_319_1",
+      "rows": 552785,
+      "bytes_on_disk": 6534560,
+      "path": "/var/lib/clickhouse/store/bcc/bcc0ce59-46ac-4db0-aba4-2e4953affad4/8b9a7dee15e46ea75bfbb976d07fb3cd_285_319_1/"
+    },
+    {
+      "table": "dwd_behavior",
+      "partition": "07",
+      "name": "8b9a7dee15e46ea75bfbb976d07fb3cd_1_150_2",
+      "rows": 2073730,
+      "bytes_on_disk": 23106608,
+      "path": "/var/lib/clickhouse/store/bcc/bcc0ce59-46ac-4db0-aba4-2e4953affad4/8b9a7dee15e46ea75bfbb976d07fb3cd_1_150_2/"
+    },
+    {
+      "table": "dwd_behavior",
+      "partition": "07",
+      "name": "8b9a7dee15e46ea75bfbb976d07fb3cd_367_367_0",
+      "rows": 22017,
+      "bytes_on_disk": 333005,
+      "path": "/var/lib/clickhouse/store/bcc/bcc0ce59-46ac-4db0-aba4-2e4953affad4/8b9a7dee15e46ea75bfbb976d07fb3cd_367_367_0/"
+    },
+    {
+      "table": "dwd_behavior",
+      "partition": "07",
+      "name": "8b9a7dee15e46ea75bfbb976d07fb3cd_324_361_1",
+      "rows": 559642,
+      "bytes_on_disk": 6622582,
+      "path": "/var/lib/clickhouse/store/bcc/bcc0ce59-46ac-4db0-aba4-2e4953affad4/8b9a7dee15e46ea75bfbb976d07fb3cd_324_361_1/"
+    },
+    {
+      "table": "dwd_behavior",
+      "partition": "08",
+      "name": "6b544901983e62c422b1b6d38ff980aa_370_370_0",
+      "rows": 27228,
+      "bytes_on_disk": 405092,
+      "path": "/var/lib/clickhouse/store/bcc/bcc0ce59-46ac-4db0-aba4-2e4953affad4/6b544901983e62c422b1b6d38ff980aa_370_370_0/"
+    },
+    {
+      "table": "dwd_behavior",
+      "partition": "08",
+      "name": "6b544901983e62c422b1b6d38ff980aa_5_151_2",
+      "rows": 2175444,
+      "bytes_on_disk": 24295928,
+      "path": "/var/lib/clickhouse/store/bcc/bcc0ce59-46ac-4db0-aba4-2e4953affad4/6b544901983e62c422b1b6d38ff980aa_5_151_2/"
+    },
+    {
+      "table": "dwd_behavior",
+      "partition": "08",
+      "name": "6b544901983e62c422b1b6d38ff980aa_161_279_2",
+      "rows": 1785659,
+      "bytes_on_disk": 20121146,
+      "path": "/var/lib/clickhouse/store/bcc/bcc0ce59-46ac-4db0-aba4-2e4953affad4/6b544901983e62c422b1b6d38ff980aa_161_279_2/"
+    },
+    {
+      "table": "dwd_behavior",
+      "partition": "08",
+      "name": "6b544901983e62c422b1b6d38ff980aa_287_320_1",
+      "rows": 588853,
+      "bytes_on_disk": 6945229,
+      "path": "/var/lib/clickhouse/store/bcc/bcc0ce59-46ac-4db0-aba4-2e4953affad4/6b544901983e62c422b1b6d38ff980aa_287_320_1/"
+    },
+    {
+      "table": "dwd_behavior",
+      "partition": "08",
+      "name": "6b544901983e62c422b1b6d38ff980aa_326_362_1",
+      "rows": 603003,
+      "bytes_on_disk": 7103563,
+      "path": "/var/lib/clickhouse/store/bcc/bcc0ce59-46ac-4db0-aba4-2e4953affad4/6b544901983e62c422b1b6d38ff980aa_326_362_1/"
+    },
+    {
+      "table": "dwd_behavior",
+      "partition": "09",
+      "name": "d1062c7350ee7553150d111c3e45fc2c_365_365_0",
+      "rows": 42669,
+      "bytes_on_disk": 617791,
+      "path": "/var/lib/clickhouse/store/bcc/bcc0ce59-46ac-4db0-aba4-2e4953affad4/d1062c7350ee7553150d111c3e45fc2c_365_365_0/"
+    },
+    {
+      "table": "dwd_behavior",
+      "partition": "09",
+      "name": "d1062c7350ee7553150d111c3e45fc2c_162_317_2",
+      "rows": 2822859,
+      "bytes_on_disk": 31542546,
+      "path": "/var/lib/clickhouse/store/bcc/bcc0ce59-46ac-4db0-aba4-2e4953affad4/d1062c7350ee7553150d111c3e45fc2c_162_317_2/"
+    },
+    {
+      "table": "dwd_behavior",
+      "partition": "09",
+      "name": "d1062c7350ee7553150d111c3e45fc2c_3_159_2",
+      "rows": 2826604,
+      "bytes_on_disk": 31576109,
+      "path": "/var/lib/clickhouse/store/bcc/bcc0ce59-46ac-4db0-aba4-2e4953affad4/d1062c7350ee7553150d111c3e45fc2c_3_159_2/"
+    },
+    {
+      "table": "dwd_behavior",
+      "partition": "09",
+      "name": "d1062c7350ee7553150d111c3e45fc2c_325_360_1",
+      "rows": 745047,
+      "bytes_on_disk": 8773521,
+      "path": "/var/lib/clickhouse/store/bcc/bcc0ce59-46ac-4db0-aba4-2e4953affad4/d1062c7350ee7553150d111c3e45fc2c_325_360_1/"
+    },
+    {
+      "table": "dwd_behavior",
+      "partition": "10",
+      "name": "a5a3ae4d996a2136c04191d76cd36ffe_4_157_2",
+      "rows": 3810123,
+      "bytes_on_disk": 42282906,
+      "path": "/var/lib/clickhouse/store/bcc/bcc0ce59-46ac-4db0-aba4-2e4953affad4/a5a3ae4d996a2136c04191d76cd36ffe_4_157_2/"
+    },
+    {
+      "table": "dwd_behavior",
+      "partition": "10",
+      "name": "a5a3ae4d996a2136c04191d76cd36ffe_327_363_1",
+      "rows": 1000656,
+      "bytes_on_disk": 11644053,
+      "path": "/var/lib/clickhouse/store/bcc/bcc0ce59-46ac-4db0-aba4-2e4953affad4/a5a3ae4d996a2136c04191d76cd36ffe_327_363_1/"
+    },
+    {
+      "table": "dwd_behavior",
+      "partition": "10",
+      "name": "a5a3ae4d996a2136c04191d76cd36ffe_165_321_2",
+      "rows": 3812938,
+      "bytes_on_disk": 42344803,
+      "path": "/var/lib/clickhouse/store/bcc/bcc0ce59-46ac-4db0-aba4-2e4953affad4/a5a3ae4d996a2136c04191d76cd36ffe_165_321_2/"
+    },
+    {
+      "table": "dwd_behavior",
+      "partition": "10",
+      "name": "a5a3ae4d996a2136c04191d76cd36ffe_369_369_0",
+      "rows": 75030,
+      "bytes_on_disk": 1031528,
+      "path": "/var/lib/clickhouse/store/bcc/bcc0ce59-46ac-4db0-aba4-2e4953affad4/a5a3ae4d996a2136c04191d76cd36ffe_369_369_0/"
+    },
+    {
+      "table": "dwd_behavior",
+      "partition": "11",
+      "name": "319db9c1dde8f95af7e4ef73d7e4cb88_7_190_2",
+      "rows": 10976587,
+      "bytes_on_disk": 112322225,
+      "path": "/var/lib/clickhouse/store/bcc/bcc0ce59-46ac-4db0-aba4-2e4953affad4/319db9c1dde8f95af7e4ef73d7e4cb88_7_190_2/"
+    },
+    {
+      "table": "dwd_behavior",
+      "partition": "11",
+      "name": "319db9c1dde8f95af7e4ef73d7e4cb88_240_274_1",
+      "rows": 2377121,
+      "bytes_on_disk": 24589589,
+      "path": "/var/lib/clickhouse/store/bcc/bcc0ce59-46ac-4db0-aba4-2e4953affad4/319db9c1dde8f95af7e4ef73d7e4cb88_240_274_1/"
+    },
+    {
+      "table": "dwd_behavior",
+      "partition": "11",
+      "name": "319db9c1dde8f95af7e4ef73d7e4cb88_283_316_1",
+      "rows": 2364500,
+      "bytes_on_disk": 24495519,
+      "path": "/var/lib/clickhouse/store/bcc/bcc0ce59-46ac-4db0-aba4-2e4953affad4/319db9c1dde8f95af7e4ef73d7e4cb88_283_316_1/"
+    },
+    {
+      "table": "dwd_behavior",
+      "partition": "11",
+      "name": "319db9c1dde8f95af7e4ef73d7e4cb88_323_359_1",
+      "rows": 2343326,
+      "bytes_on_disk": 24296964,
+      "path": "/var/lib/clickhouse/store/bcc/bcc0ce59-46ac-4db0-aba4-2e4953affad4/319db9c1dde8f95af7e4ef73d7e4cb88_323_359_1/"
+    },
+    {
+      "table": "dwd_behavior",
+      "partition": "11",
+      "name": "319db9c1dde8f95af7e4ef73d7e4cb88_366_366_0",
+      "rows": 180045,
+      "bytes_on_disk": 2058226,
+      "path": "/var/lib/clickhouse/store/bcc/bcc0ce59-46ac-4db0-aba4-2e4953affad4/319db9c1dde8f95af7e4ef73d7e4cb88_366_366_0/"
+    },
+    {
+      "table": "dwd_behavior",
+      "partition": "11",
+      "name": "319db9c1dde8f95af7e4ef73d7e4cb88_197_232_1",
+      "rows": 2360469,
+      "bytes_on_disk": 24388594,
+      "path": "/var/lib/clickhouse/store/bcc/bcc0ce59-46ac-4db0-aba4-2e4953affad4/319db9c1dde8f95af7e4ef73d7e4cb88_197_232_1/"
+    },
+    {
+      "table": "dwd_behavior_quarantine",
+      "partition": "tuple()",
+      "name": "all_1_1_0",
+      "rows": 46,
+      "bytes_on_disk": 6544,
+      "path": "/var/lib/clickhouse/store/b5d/b5ddd783-2b69-4594-a52b-276ccfe007e6/all_1_1_0/"
+    },
+    {
+      "table": "dwd_repeat_label",
+      "partition": "tuple()",
+      "name": "all_1_1_0",
+      "rows": 260864,
+      "bytes_on_disk": 2239932,
+      "path": "/var/lib/clickhouse/store/009/00988e7a-02e8-47b7-99a0-46751a4e4cff/all_1_1_0/"
+    },
+    {
+      "table": "dws_category_brand_day",
+      "partition": "tuple()",
+      "name": "all_1_1_0",
+      "rows": 1052235,
+      "bytes_on_disk": 7987075,
+      "path": "/var/lib/clickhouse/store/5ae/5ae31cb2-6b9a-4004-8a21-8f42d92df9ba/all_1_1_0/"
+    },
+    {
+      "table": "dws_category_brand_day",
+      "partition": "tuple()",
+      "name": "all_2_2_0",
+      "rows": 1052254,
+      "bytes_on_disk": 7957263,
+      "path": "/var/lib/clickhouse/store/5ae/5ae31cb2-6b9a-4004-8a21-8f42d92df9ba/all_2_2_0/"
+    }
+  ]
+}

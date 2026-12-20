@@ -1,0 +1,56 @@
+{
+  "date": "2026-12-15",
+  "reference": "ch4 数仓设计案例.pdf，PDF第9—22页，3.1—3.5",
+  "report_pages": 13,
+  "slides": 17,
+  "revised_slides": [
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "unrelated_original_slide_xml_unchanged": 12,
+  "other_report_chapters_xml_unchanged": true,
+  "renderers": [
+    "Microsoft PowerPoint",
+    "Microsoft Word"
+  ],
+  "ppt_text_overflows": 0,
+  "report_visual_review": "all 13 pages checked; isolated table header repaired",
+  "new_slide_visual_review": "five pages checked after removing retained old table; no overlap or isolated punctuation",
+  "course_method": [
+    "确定业务领域",
+    "理解业务运营",
+    "定义功能性需求",
+    "定义非功能性需求",
+    "数据可行性研究"
+  ],
+  "scope_notes": [
+    "教学角色与场景，不伪称企业访谈",
+    "30秒为教学验收目标，不伪称全部负载已测",
+    "项目代码、SQL、数据和快照未修改"
+  ],
+  "files": {
+    "期末大作业报告.docx": {
+      "bytes": 633894,
+      "sha256": "c2da992eb1692d0a871b373faa646bca76407ffdb55da7fdcea9e56718285cd4"
+    },
+    "期末大作业报告.pdf": {
+      "bytes": 950434,
+      "sha256": "a1ebcc723bae56c48950c54cdb7348c16a06e41c940ac75ac9a98f18b190bf53"
+    },
+    "期末答辩-厦大深蓝版.pptx": {
+      "bytes": 2814922,
+      "sha256": "99a26d16fd6667181ebd24dc42390daa91fb67ea90b0ba02b212fad8cae32076"
+    },
+    "期末答辩-厦大深蓝版.pdf": {
+      "bytes": 878958,
+      "sha256": "517c49613abb33b1ed8d58844d6731ed7596a672a731675114786d510b817bb0"
+    },
+    "翻页讲稿-厦大深蓝版.md": {
+      "bytes": 5457,
+      "sha256": "f82a818206e534af04c1c71200a8650ac50079ed7c04750dc64acdd6a6c8efd7"
+    }
+  }
+}

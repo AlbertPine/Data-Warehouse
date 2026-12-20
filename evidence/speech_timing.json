@@ -1,0 +1,9 @@
+{
+  "tts_spoken_seconds": 229.0,
+  "video_budget_seconds": 60,
+  "transition_budget_seconds": 20,
+  "total_seconds": 309.0,
+  "target_seconds": 360,
+  "passed": true,
+  "note": "试读用于篇幅检查，现场仍需排练"
+}

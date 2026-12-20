@@ -1,0 +1,11 @@
+{
+  "version": "course-1",
+  "target_type": "课程演示目标，非天猫真实经营目标",
+  "target_rule": "维持上一可比期间水平",
+  "active_period": [155, 184],
+  "active_baseline": [125, 154],
+  "return_period": [149, 178],
+  "return_baseline": [119, 148],
+  "overrides": {},
+  "owners": {"active": "商家运营", "purchase": "商家运营", "return7": "用户运营", "repeat": "用户运营"}
+}

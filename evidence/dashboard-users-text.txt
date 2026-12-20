@@ -1,0 +1,32 @@
+Dashboards
+Charts
+Datasets
+SQL
+Settings
+Filters and controls
+用户分群活跃 · 月份
+7 options
+用户分群活跃 · 月日
+185 options
+用户分群活跃 · 年龄组
+9 options
+用户分群活跃 · 性别
+3 options
+标签样本复购比例 · 商家编号
+1000 options
+商家 7 日回访率 · 商家编号
+3828
+商家 7 日回访率 · 月日
+178 options
+Apply filters
+Clear all
+用户分群与样本复购
+Published
+Not available
+18 minutes ago
+Edit dashboard
+用户分群活跃
+标签样本复购比例
+6.12%
+商家 7 日回访率
+1

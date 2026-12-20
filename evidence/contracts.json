@@ -1,0 +1,32 @@
+{
+  "snapshot": "tmall_v2_full_09c7cff751ea2407bbd5_fae2d54d",
+  "month_uv": 9321,
+  "user_period_uv": 21845,
+  "publication_rollback": true,
+  "sql_fingerprint_sensitive": true,
+  "benchmark": {
+    "merchants": 4995,
+    "warmup": 1,
+    "samples": 3,
+    "measure": "所有商家全期精确去重人数",
+    "timings": {
+      "detail": {
+        "samples_ms": [
+          1073.3,
+          992.1,
+          963.7
+        ],
+        "median_ms": 992.1
+      },
+      "summary": {
+        "samples_ms": [
+          748.7,
+          820.3,
+          747.0
+        ],
+        "median_ms": 748.7
+      }
+    }
+  },
+  "passed": true
+}

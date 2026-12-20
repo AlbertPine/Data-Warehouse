@@ -1,0 +1,40 @@
+{
+  "daily_source_rows": {
+    "0511": 20044,
+    "0512": 20704
+  },
+  "top5": [
+    {
+      "merchant_key": 3828,
+      "active_users": 341,
+      "purchase_users": 126
+    },
+    {
+      "merchant_key": 1102,
+      "active_users": 249,
+      "purchase_users": 70
+    },
+    {
+      "merchant_key": 1663,
+      "active_users": 221,
+      "purchase_users": 73
+    },
+    {
+      "merchant_key": 3491,
+      "active_users": 185,
+      "purchase_users": 130
+    },
+    {
+      "merchant_key": 3760,
+      "active_users": 178,
+      "purchase_users": 35
+    }
+  ],
+  "anchor": {
+    "event_count": 272,
+    "active_users": 184,
+    "purchase_users": 70
+  },
+  "snapshot": "tmall_v2_sample_28d5a9db8b5565f41a15_eca90e43",
+  "passed": true
+}

@@ -1,0 +1,47 @@
+{
+  "checked_at_utc": "2026-12-02T17:29:04.547083+00:00",
+  "snapshot": "tmall_v2_full_09c7cff751ea2407bbd5_fae2d54d",
+  "code_sha": "b0d32e6aedd55bec52d6b409364615da9bd9afca8d5cf20c8c5fdc675153e537",
+  "full_counts": {
+    "ods_behavior": 54925330,
+    "ods_user": 424170,
+    "ods_label": 260864,
+    "dwd_behavior": 54925284,
+    "dwd_behavior_quarantine": 46,
+    "dwd_repeat_label": 260864,
+    "dws_merchant_user_day": 19366970,
+    "dws_merchant_return_7d": 755753
+  },
+  "same_batch_reuse": true,
+  "clean_volume_sample": true,
+  "publication_rollback": true,
+  "sql_fingerprint_sensitive": true,
+  "dashboards": 3,
+  "charts": 8,
+  "airflow": {
+    "final-normal-20261203": "9/9 success",
+    "final-recovery-20261203": "9/9 success"
+  },
+  "presentation": {
+    "main_slides": 13,
+    "appendix_slides": 7,
+    "nativePowerPointRendered": true,
+    "all_pages_visual_review": "pass",
+    "sha256": "c298eb56c32586c2c95388fb0e9b2fb3d1d06e398fc8e1544bf014fd24ba3687"
+  },
+  "report": {
+    "pages": 10,
+    "renderer": "LibreOffice 7.4.7 isolated temporary container; Windows fonts",
+    "all_pages_visual_review": "pass",
+    "docx_sha256": "873143dde29e4a1f12099e7ac17f2781e984bab342e3e787b7e39ddbff92bcee",
+    "pdf_sha256": "86cbbc95bed5cf09d1ba5c02db566ce2f2c153fa8d3d503738ffe43d705c01c8"
+  },
+  "markdown_local_links": "pass",
+  "python_syntax": "pass",
+  "credential_scan": "92 text files; no local secrets found",
+  "remaining_user_items": [
+    "补齐报告封面的3位成员学号",
+    "按录屏清单自行录制约1分钟视频并加入演示，完成现场排练"
+  ],
+  "passed": true
+}

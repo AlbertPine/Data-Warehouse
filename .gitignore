@@ -9,3 +9,5 @@ outputs/
 *.zip
 .sample.lock
 .full.lock
+opendesign-preview.log
+*.pyc

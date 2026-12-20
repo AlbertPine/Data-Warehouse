@@ -1,0 +1,197 @@
+{
+  "final-normal-20261203": [
+    {
+      "dag_id": "tmall_warehouse",
+      "logical_date": "",
+      "task_id": "preflight",
+      "state": "success",
+      "start_date": "2026-12-02T16:27:49.420914+00:00",
+      "end_date": "2026-12-02T16:28:17.362763+00:00"
+    },
+    {
+      "dag_id": "tmall_warehouse",
+      "logical_date": "",
+      "task_id": "ods",
+      "state": "success",
+      "start_date": "2026-12-02T16:28:17.473363+00:00",
+      "end_date": "2026-12-02T16:33:03.940820+00:00"
+    },
+    {
+      "dag_id": "tmall_warehouse",
+      "logical_date": "",
+      "task_id": "model",
+      "state": "success",
+      "start_date": "2026-12-02T16:33:04.442646+00:00",
+      "end_date": "2026-12-02T16:33:05.697954+00:00"
+    },
+    {
+      "dag_id": "tmall_warehouse",
+      "logical_date": "",
+      "task_id": "detail_check",
+      "state": "success",
+      "start_date": "2026-12-02T16:33:06.576275+00:00",
+      "end_date": "2026-12-02T16:33:09.068383+00:00"
+    },
+    {
+      "dag_id": "tmall_warehouse",
+      "logical_date": "",
+      "task_id": "dws",
+      "state": "success",
+      "start_date": "2026-12-02T16:33:09.968687+00:00",
+      "end_date": "2026-12-02T16:33:10.775356+00:00"
+    },
+    {
+      "dag_id": "tmall_warehouse",
+      "logical_date": "",
+      "task_id": "ads",
+      "state": "success",
+      "start_date": "2026-12-02T16:33:11.133612+00:00",
+      "end_date": "2026-12-02T16:33:12.154294+00:00"
+    },
+    {
+      "dag_id": "tmall_warehouse",
+      "logical_date": "",
+      "task_id": "quality",
+      "state": "success",
+      "start_date": "2026-12-02T16:33:12.269103+00:00",
+      "end_date": "2026-12-02T16:33:15.875097+00:00"
+    },
+    {
+      "dag_id": "tmall_warehouse",
+      "logical_date": "",
+      "task_id": "publish",
+      "state": "success",
+      "start_date": "2026-12-02T16:33:16.482718+00:00",
+      "end_date": "2026-12-02T16:33:17.196054+00:00"
+    },
+    {
+      "dag_id": "tmall_warehouse",
+      "logical_date": "",
+      "task_id": "verify",
+      "state": "success",
+      "start_date": "2026-12-02T16:33:17.914291+00:00",
+      "end_date": "2026-12-02T16:33:18.679098+00:00"
+    }
+  ],
+  "final-recovery-20261203": [
+    {
+      "dag_id": "tmall_warehouse",
+      "logical_date": "",
+      "task_id": "preflight",
+      "state": "success",
+      "start_date": "2026-12-02T16:33:19.524619+00:00",
+      "end_date": "2026-12-02T16:34:08.960692+00:00"
+    },
+    {
+      "dag_id": "tmall_warehouse",
+      "logical_date": "",
+      "task_id": "ods",
+      "state": "success",
+      "start_date": "2026-12-02T16:34:09.121445+00:00",
+      "end_date": "2026-12-02T16:39:26.804997+00:00"
+    },
+    {
+      "dag_id": "tmall_warehouse",
+      "logical_date": "",
+      "task_id": "model",
+      "state": "success",
+      "start_date": "2026-12-02T16:39:37.872199+00:00",
+      "end_date": "2026-12-02T16:39:39.154240+00:00"
+    },
+    {
+      "dag_id": "tmall_warehouse",
+      "logical_date": "",
+      "task_id": "detail_check",
+      "state": "success",
+      "start_date": "2026-12-02T16:39:39.707028+00:00",
+      "end_date": "2026-12-02T16:39:42.333717+00:00"
+    },
+    {
+      "dag_id": "tmall_warehouse",
+      "logical_date": "",
+      "task_id": "dws",
+      "state": "success",
+      "start_date": "2026-12-02T16:39:42.936495+00:00",
+      "end_date": "2026-12-02T16:39:43.825297+00:00"
+    },
+    {
+      "dag_id": "tmall_warehouse",
+      "logical_date": "",
+      "task_id": "ads",
+      "state": "success",
+      "start_date": "2026-12-02T16:39:44.137304+00:00",
+      "end_date": "2026-12-02T16:39:45.328474+00:00"
+    },
+    {
+      "dag_id": "tmall_warehouse",
+      "logical_date": "",
+      "task_id": "quality",
+      "state": "success",
+      "start_date": "2026-12-02T16:39:46.331004+00:00",
+      "end_date": "2026-12-02T16:39:50.169168+00:00"
+    },
+    {
+      "dag_id": "tmall_warehouse",
+      "logical_date": "",
+      "task_id": "publish",
+      "state": "success",
+      "start_date": "2026-12-02T16:39:50.795267+00:00",
+      "end_date": "2026-12-02T16:39:51.551562+00:00"
+    },
+    {
+      "dag_id": "tmall_warehouse",
+      "logical_date": "",
+      "task_id": "verify",
+      "state": "success",
+      "start_date": "2026-12-02T16:39:51.924053+00:00",
+      "end_date": "2026-12-02T16:39:52.677596+00:00"
+    }
+  ],
+  "recovery_attempts": [
+    {
+      "task_id": "ads",
+      "try_number": 1,
+      "state": "success"
+    },
+    {
+      "task_id": "detail_check",
+      "try_number": 1,
+      "state": "success"
+    },
+    {
+      "task_id": "dws",
+      "try_number": 1,
+      "state": "success"
+    },
+    {
+      "task_id": "model",
+      "try_number": 2,
+      "state": "success"
+    },
+    {
+      "task_id": "ods",
+      "try_number": 1,
+      "state": "success"
+    },
+    {
+      "task_id": "preflight",
+      "try_number": 1,
+      "state": "success"
+    },
+    {
+      "task_id": "publish",
+      "try_number": 1,
+      "state": "success"
+    },
+    {
+      "task_id": "quality",
+      "try_number": 1,
+      "state": "success"
+    },
+    {
+      "task_id": "verify",
+      "try_number": 1,
+      "state": "success"
+    }
+  ]
+}

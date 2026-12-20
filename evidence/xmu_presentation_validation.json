@@ -1,0 +1,29 @@
+{
+  "template": "2020厦大深蓝窗外PPT模板（6）.pptx",
+  "slides": 13,
+  "appendix": false,
+  "reused": [
+    "封面标题、课题文字和成员文字框",
+    "正文标题和栏目文字框",
+    "原模板背景、窗景与校徽"
+  ],
+  "removed": "原模板示例、虚拟数据及未使用文字框",
+  "native_powerpoint_opened": true,
+  "all_slides_visually_reviewed": true,
+  "text_fit_check": "pass",
+  "layout_geometry": "pass",
+  "files": {
+    "期末答辩-厦大深蓝版.pptx": {
+      "bytes": 2796464,
+      "sha256": "b653fbbf99d9fa2bd0bbfa1236686c469bb479af91d12ac82c257d14d5cb938b"
+    },
+    "期末答辩-厦大深蓝版.pdf": {
+      "bytes": 808606,
+      "sha256": "2647400c13a6cefd28918f9a84ddfe0d2fb65c8fdfcb296b6b8bafe9e3519ced"
+    },
+    "翻页讲稿-厦大深蓝版.md": {
+      "bytes": 4156,
+      "sha256": "6d831c7fe5c269d2f34d0d2078d7dbd9b1375729b2878c1656a23b0ea9de95b1"
+    }
+  }
+}
